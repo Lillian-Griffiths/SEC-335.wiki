@@ -166,3 +166,14 @@ To set up a listener with msfconsole, use the following commands:
 `set LHOST <KALI IP>`  
 `set LPORT 8000`  
 `exploit -j`
+
+## [Exploitation Video](https://drive.google.com/file/d/1AqCdI8Sn9dXxs_yHpu5_ljxuq6-uBlo9/view?usp=sharing)
+
+
+## Reflection Questions
+
+1. What did you like the most about this assignment?  
+I really enjoyed learning about all the different types of escalation, and then getting to choose which ones to do, as well as the fact that nothing was just spelled out in the lab doc, I had to actually research on my own.
+
+2. What did you like the least about this assignment?
+The system resources on the VMs for this class are extremely low, which made working on the Windows computer extremely slow and tedious. (And WinPEAS didn't work).
