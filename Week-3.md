@@ -26,3 +26,31 @@ Because they are built into Windows, meaning that custom tools don't have to be 
 The name is based on the fact that LOLBins come built into Windows.
 
 ## Task 2: Discovery and Reconnaissance LOLBin Execution  
+**Command:**
+
+tasklist
+
+**Screenshot:**  
+<img width="664" height="389" alt="image" src="https://github.com/user-attachments/assets/ba4e6ef7-b612-4d4a-b767-bf53fdc47f9d" />
+
+**What the Output Reveals to an Attacker:**
+
+The output reveals all currently running processes. This will allow the attacker to tailor their attacks to the system. It also provides the PID for processes, which could be used to kill targeted processes.
+
+**MITRE ATT&CK:** T1057 (Process Discovery)  
+
+***
+
+**Command:**
+
+tasklist
+
+**Screenshot:**  
+<img width="664" height="389" alt="image" src="https://github.com/user-attachments/assets/ba4e6ef7-b612-4d4a-b767-bf53fdc47f9d" />
+
+**What the Output Reveals to an Attacker:**
+
+The output reveals all currently running processes. This will allow the attacker to tailor their attacks to the system. It also provides the PID for processes, which could be used to kill targeted processes.
+
+**MITRE ATT&CK:** T1057 (Process Discovery)
+
