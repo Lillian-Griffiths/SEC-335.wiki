@@ -43,14 +43,13 @@ The output reveals all currently running processes. This will allow the attacker
 
 **Command:**
 
-tasklist
+systeminfo
 
 **Screenshot:**  
-<img width="664" height="389" alt="image" src="https://github.com/user-attachments/assets/ba4e6ef7-b612-4d4a-b767-bf53fdc47f9d" />
+<img width="828" height="753" alt="image" src="https://github.com/user-attachments/assets/79b25e47-3c99-4e27-b513-c9aedd430e0f" />
 
 **What the Output Reveals to an Attacker:**
 
-The output reveals all currently running processes. This will allow the attacker to tailor their attacks to the system. It also provides the PID for processes, which could be used to kill targeted processes.
-
-**MITRE ATT&CK:** T1057 (Process Discovery)
+The output shows a large amount of information about the hardware and OS of the system. Important fields include the OS version, the domain, and the installed hotfixes. The OS version and hotfixes are extremely valuable information, because they can be used to determine vulnerabilities specific to the OS version or hotfixes that were not installed, leaving unpatched vulnerabilities in the system.
+**MITRE ATT&CK:** T1082 (System Information Discovery)
 
