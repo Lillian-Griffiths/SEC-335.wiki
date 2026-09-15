@@ -16,3 +16,13 @@
 | `C:\Windows\System32\ping.exe` | ping is used in basic troubleshooting to test connectivity between systems or networks. | Attackers can use ping to test connectivity to the internet and to systems before they attempt lateral movement or connection to a C2 server. | [T1016](https://attack.mitre.org/techniques/T1016/) | 
 | `C:\Windows\System32\whoami.exe` | whoami shows the current user identity, which can be used for basic troubleshooting processes. | Attackers can use whoami to identify the user they are logged in as. This can confirm escalation, or determine what actions can be taken based on the current user. | [T1033](https://attack.mitre.org/techniques/T1033/) | 
 | `C:\Windows\System32\powershell.exe` | PowerShell is the main way legitimate users execute administrative or management commands. | Attackers can use PowerShell to execute commands locally or remotely, start processes, and much more. | [T1059.001](https://attack.mitre.org/techniques/T1059/001/) | 
+
+## Questions to Answer:
+1. **Which LOLBin appears in both advisories?**  
+Many LOLBins appear in both advisories, including PowerShell, netsh, certutil, and more.
+2. **Why do state-sponsored actors prefer LOLBins over custom malware?**  
+Because they are built into Windows, meaning that custom tools don't have to be programmed or downloaded to the target system. LOLBins are also much more likely to bypass detection, as they have legitimate purposes within Windows.
+3. **What is the "living off the land" naming convention based on?**  
+The name is based on the fact that LOLBins come built into Windows.
+
+## Task 2: Discovery and Reconnaissance LOLBin Execution  
