@@ -53,3 +53,19 @@ systeminfo
 The output shows a large amount of information about the hardware and OS of the system. Important fields include the OS version, the domain, and the installed hotfixes. The OS version and hotfixes are extremely valuable information, because they can be used to determine vulnerabilities specific to the OS version or hotfixes that were not installed, leaving unpatched vulnerabilities in the system.
 **MITRE ATT&CK:** T1082 (System Information Discovery)
 
+***
+
+**Command:**
+
+net user / net localgroup
+
+**Screenshot:**  
+<img width="698" height="170" alt="image" src="https://github.com/user-attachments/assets/4a5ec268-f14d-45f1-97e0-3b797dbef414" />
+
+<img width="404" height="449" alt="image" src="https://github.com/user-attachments/assets/cb0e3fc3-c20d-4f4f-81b9-9777915e2915" />
+
+
+**What the Output Reveals to an Attacker:**
+The first output shows each local (or domain, with the /domain switch) user account on the system, and the second output shows each local group on the system. An attacker can discover possible user accounts to target this way. The net localgroup command can also display the members of each group, which gives the attacker information about which accounts or groups would be most valuable to compromise. 
+**MITRE ATT&CK:** T1087 (Account Discovery) / T1069 (Permission Groups Discovery)
+
