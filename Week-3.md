@@ -55,7 +55,7 @@ The output shows a large amount of information about the hardware and OS of the 
 
 ***
 
-**Command:**
+**Commands:**
 
 net user / net localgroup
 
@@ -68,4 +68,18 @@ net user / net localgroup
 **What the Output Reveals to an Attacker:**
 The first output shows each local (or domain, with the /domain switch) user account on the system, and the second output shows each local group on the system. An attacker can discover possible user accounts to target this way. The net localgroup command can also display the members of each group, which gives the attacker information about which accounts or groups would be most valuable to compromise. 
 **MITRE ATT&CK:** T1087 (Account Discovery) / T1069 (Permission Groups Discovery)
+
+***
+
+**Command:**
+
+netstat -ano
+
+**Screenshot:**  
+<img width="666" height="667" alt="image" src="https://github.com/user-attachments/assets/792cca0e-2afb-4624-aa7d-07863ef80e0d" />
+
+
+**What the Output Reveals to an Attacker:**
+The output shows what ports are open on the system, and what connections are active. It also shows the PID of each connection or port, which can help identify vulnerable ports or services running on the system. For example, this system has port 135 open, which is used for the RPC Endpoint Mapper. An attacker could use this information and target that port with exploits designed for the RPC service.
+**MITRE ATT&CK:** T1049 (System Network Connections Discovery)
 
