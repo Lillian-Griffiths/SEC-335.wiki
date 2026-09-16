@@ -128,6 +128,6 @@ vssadmin create shadow /for=C:
 
 
 **What the Output Reveals to an Attacker:**
-The output of vssadmin create shadow /for=C: shows the ID and name of the created shadow copy. This output itself does not give much information, but the command has created a shadow copy of the C: drive. When run on a DC, this copy will include ntds.dit and the SYSTEM hive. This copy can then be exfiltrated for offline cracking of the password hashes stored in ntds.dit.
+The output of `vssadmin create shadow /for=C:` shows the ID and name of the created shadow copy. This output itself does not give much information, but the command has created a shadow copy of the C: drive. When run on a DC, this copy will include ntds.dit and the SYSTEM hive. This copy can then be exfiltrated for offline cracking of the password hashes stored in ntds.dit.
 
 **MITRE ATT&CK:** T1006 (System Owner/User Discovery)
