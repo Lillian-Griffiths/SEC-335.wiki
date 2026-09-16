@@ -51,6 +51,7 @@ systeminfo
 **What the Output Reveals to an Attacker:**
 
 The output shows a large amount of information about the hardware and OS of the system. Important fields include the OS version, the domain, and the installed hotfixes. The OS version and hotfixes are extremely valuable information, because they can be used to determine vulnerabilities specific to the OS version or hotfixes that were not installed, leaving unpatched vulnerabilities in the system.
+
 **MITRE ATT&CK:** T1082 (System Information Discovery)
 
 ***
@@ -67,6 +68,7 @@ net user / net localgroup
 
 **What the Output Reveals to an Attacker:**
 The first output shows each local (or domain, with the /domain switch) user account on the system, and the second output shows each local group on the system. An attacker can discover possible user accounts to target this way. The net localgroup command can also display the members of each group, which gives the attacker information about which accounts or groups would be most valuable to compromise. 
+
 **MITRE ATT&CK:** T1087 (Account Discovery) / T1069 (Permission Groups Discovery)
 
 ***
@@ -81,5 +83,51 @@ netstat -ano
 
 **What the Output Reveals to an Attacker:**
 The output shows what ports are open on the system, and what connections are active. It also shows the PID of each connection or port, which can help identify vulnerable ports or services running on the system. For example, this system has port 135 open, which is used for the RPC Endpoint Mapper. An attacker could use this information and target that port with exploits designed for the RPC service.
+
 **MITRE ATT&CK:** T1049 (System Network Connections Discovery)
 
+***
+
+**Command:**
+
+whoami /all
+
+**Screenshot:**  
+<img width="1076" height="751" alt="image" src="https://github.com/user-attachments/assets/a9e8142c-5922-4396-b3ed-86f7dc074ac8" />
+
+
+**What the Output Reveals to an Attacker:**
+The output shows that we are currently logged in as champuser, all of champuser's groups, and the privilege list for champuser. champuser is a member of the Administrators group, which allows an attacker elevated privileges if they have compromised the account.
+
+**MITRE ATT&CK:** T1033 (System Owner/User Discovery)
+
+
+***
+
+**Command:**
+
+query user
+
+**Screenshot:**  
+<img width="731" height="88" alt="image" src="https://github.com/user-attachments/assets/3e78ab7f-1379-4889-9af3-f49fc0c813a3" />
+
+
+**What the Output Reveals to an Attacker:**
+The output shows all active sessions on the system, including the username, session name, logon time, and ID. In this screenshot, the only session belongs to champuser. However, if there was an active session with the username of a known administrator account that had a session name that indicated it was an RDP connection, that would provide the attacker with a good target session to attempt to hijack, bypassing MFA and the need to gather credentials.  
+
+**MITRE ATT&CK:** T1033 (System Owner/User Discovery)
+
+***
+
+**Command:**
+vssadmin create shadow /for=C:
+
+**Screenshot:**  
+<img width="656" height="154" alt="image" src="https://github.com/user-attachments/assets/0b889fa9-afbc-45bc-84b5-75b2a21d2e6d" />
+> Note: This command can only be run on Windows Server, so it could not be run on the Windows 10 VM. Instead, the screenshot shows the output of the vssadmin command to list the volumes eligible for a shadow copy to be made.
+
+
+**What the Output Reveals to an Attacker:**
+The output of vssadmin create shadow /for=C: shows the ID and name of the created shadow copy. This output itself does not give much information, but the command has created a shadow copy of the C: drive. When run on a DC, this copy will include ntds.dit and the SYSTEM hive. This copy can then be exfiltrated for offline cracking of the password hashes stored in ntds.dit.
+
+**MITRE ATT&CK:** T1006 (System Owner/User Discovery)
