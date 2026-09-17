@@ -285,7 +285,6 @@ With standard logging, wmic execution would be very hard to detect, as WMI Traci
 Many LOLBins are used for normal operation and administration, so blocking their execution would limit the tasks that actual users and administrators could perform. It raises security, but at the cost of limiting legitimate use.
 
 3. **How would you prioritize which LOLBins to monitor first?**  
-I would prioritize vssadmin and ntdsutil first, as if they are used to obtain a copy of ntds.dit, it could be disastrous for security, as every password could be cracked. wmic is also a high priority, as it can be hard to detect by default, and it is used for a wide range of attacks.
-
+I would prioritize vssadmin and ntdsutil first, as if they are used to obtain a copy of ntds.dit, it could be disastrous for security, as every password could be cracked. wmic is also a high priority, as it can be hard to detect by default, and it is used for a wide range of attacks.  
 Powershell and cmd should also be highly monitored, but they have at least some logging by default, so they are less of a priority for additional monitoring.
 
