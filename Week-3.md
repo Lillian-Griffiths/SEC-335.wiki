@@ -204,3 +204,18 @@ wmic process call create "..."
 By using wmic to execute commands, the processes are created by WmiPrvSE.exe, which looks like a legitimate administrative process. wmic can also use the /node switch for remote execution, but I don't have access to another Windows machine to showcase that.
 
 **MITRE ATT&CK:** T1047 (Windows Management Instrumentation)
+
+***
+
+**Command:**
+
+netsh add helper C:\windows\system32\file.dll
+
+**Screenshot:**  
+<img width="707" height="76" alt="image" src="https://github.com/user-attachments/assets/10555fbc-80d4-4663-94e1-0e870e4806b4" />
+> The screenshot shows that the DLLs are loaded every time netsh is executed. The DLLs added to be helpers are not built specifically to be helper DLLs, so they fail to load, but this shows that if a proper DLL was crafted, it would succesfully load each time netsh is executed.
+
+**Why this command evades detection:**
+this command allows an attacker to evade detection, by using netsh as an avenue to achieve persistence. The malicious DLL will be loaded every time netsh is run, which looks like legitimate routine activity.
+
+**MITRE ATT&CK:** T1546.007 (Event Triggered Execution: Netsh Helper DLL)
