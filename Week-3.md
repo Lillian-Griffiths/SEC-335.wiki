@@ -189,3 +189,18 @@ wevtutil cl Security
 This command deletes all events from the system's Security log. This evades detection by removing logs that could potentially alert the target of a cyber attack.
 
 **MITRE ATT&CK:** T1685.001 (Disable or Modify Tools: Disable or Modify Windows Event Log)
+
+***
+
+**Command:**
+
+wmic process call create "..."
+
+**Screenshot:**  
+<img width="637" height="216" alt="image" src="https://github.com/user-attachments/assets/626f4860-b4f4-4f58-b4ca-1619dcacc0c7" />
+
+
+**Why this command evades detection:**
+By using wmic to execute commands, the processes are created by WmiPrvSE.exe, which looks like a legitimate administrative process. wmic can also use the /node switch for remote execution, but I don't have access to another Windows machine to showcase that.
+
+**MITRE ATT&CK:** T1047 (Windows Management Instrumentation)
