@@ -275,3 +275,17 @@ wmic process call create alert
 vssadmin alert
 
 ## [[Threat Report]]
+
+## Questions to Answer  
+
+1. **Which LOLBin would be hardest to detect with standard logging?**  
+With standard logging, wmic execution would be very hard to detect, as WMI Tracing is off by default. Processes created by wmic.exe are generally trusted by default and not flagged as suspicious, because wmic.exe is a trusted Windows process.
+
+2. **What is the trade-off between blocking LOLBin execution and breaking legitimate system functionality?**  
+Many LOLBins are used for normal operation and administration, so blocking their execution would limit the tasks that actual users and administrators could perform. It raises security, but at the cost of limiting legitimate use.
+
+3. **How would you prioritize which LOLBins to monitor first?**  
+I would prioritize vssadmin and ntdsutil first, as if they are used to obtain a copy of ntds.dit, it could be disastrous for security, as every password could be cracked. wmic is also a high priority, as it can be hard to detect by default, and it is used for a wide range of attacks.
+
+Powershell and cmd should also be highly monitored, but they have at least some logging by default, so they are less of a priority for additional monitoring.
+
