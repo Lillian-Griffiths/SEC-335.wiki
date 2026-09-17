@@ -120,6 +120,7 @@ The output shows all active sessions on the system, including the username, sess
 ***
 
 **Command:**
+
 vssadmin create shadow /for=C:
 
 **Screenshot:**  
@@ -130,4 +131,19 @@ vssadmin create shadow /for=C:
 **What the Output Reveals to an Attacker:**
 The output of `vssadmin create shadow /for=C:` shows the ID and name of the created shadow copy. This output itself does not give much information, but the command has created a shadow copy of the C: drive. When run on a DC, this copy will include ntds.dit and the SYSTEM hive. This copy can then be exfiltrated for offline cracking of the password hashes stored in ntds.dit.
 
-**MITRE ATT&CK:** T1006 (System Owner/User Discovery)
+**MITRE ATT&CK:** T1006 (Direct Volume Access)
+
+***
+
+**Command:**
+
+nltest /domain_trusts
+
+**Screenshot:**  
+<img width="685" height="71" alt="image" src="https://github.com/user-attachments/assets/4568cb3f-7a33-460a-a2dc-0e1075a8cf49" />
+
+
+**What the Output Reveals to an Attacker:**
+The output of the command shows all trusted domains on the system. In this case, the output shows that our system cannot find the remote server. This shows that the system is not joined to a domain, which would be useful information for an attacker.
+
+**MITRE ATT&CK:** T1482 (Domain Trust Discovery)
