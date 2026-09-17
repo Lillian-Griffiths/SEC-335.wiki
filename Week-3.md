@@ -147,3 +147,26 @@ nltest /domain_trusts
 The output of the command shows all trusted domains on the system. In this case, the output shows that our system cannot find the remote server. This shows that the system is not joined to a domain, which would be useful information for an attacker.
 
 **MITRE ATT&CK:** T1482 (Domain Trust Discovery)
+
+## Questions to Answer:
+1. **Which binary revealed the most useful information for lateral movement?**  
+I think netstat -ano could be very useful for lateral movement if run remotely via wmic or powershell. Being able to see a target computer's open ports would help lateral movement significantly.
+2. **Which binary's output would be most suspicious to a defender?**  
+I think vssadmin.exe's output would be extremely suspicious, as a shadow copy suddenly being made of the DC's drive seems irregular and alarming.
+3. **Why might a threat actor use wmic.exe instead of PowerShell for system queries?**  
+wmic.exe is less likely to be monitored than PowerShell. It also doesn't use PowerShell remoting (which is more likely to be disabled) for remote commands
+
+## Task 3: Execution, Download, and Defense Evasion LOLBin Execution
+
+**Command:**
+
+nltest /domain_trusts
+
+**Screenshot:**  
+<img width="685" height="71" alt="image" src="https://github.com/user-attachments/assets/4568cb3f-7a33-460a-a2dc-0e1075a8cf49" />
+
+
+**What the Output Reveals to an Attacker:**
+The output of the command shows all trusted domains on the system. In this case, the output shows that our system cannot find the remote server. This shows that the system is not joined to a domain, which would be useful information for an attacker.
+
+**MITRE ATT&CK:** T1482 (Domain Trust Discovery)
