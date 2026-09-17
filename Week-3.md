@@ -216,6 +216,21 @@ netsh add helper C:\windows\system32\file.dll
 > The screenshot shows that the DLLs are loaded every time netsh is executed. The DLLs added to be helpers are not built specifically to be helper DLLs, so they fail to load, but this shows that if a proper DLL was crafted, it would succesfully load each time netsh is executed.
 
 **Why this command evades detection:**
-this command allows an attacker to evade detection, by using netsh as an avenue to achieve persistence. The malicious DLL will be loaded every time netsh is run, which looks like legitimate routine activity.
+This command allows an attacker to evade detection, by using netsh as an avenue to achieve persistence. The malicious DLL will be loaded every time netsh is run, which looks like legitimate routine activity.
 
 **MITRE ATT&CK:** T1546.007 (Event Triggered Execution: Netsh Helper DLL)
+
+***
+
+**Command:**
+
+netsh add helper C:\windows\system32\file.dll
+
+**Screenshot:**  
+<img width="650" height="28" alt="image" src="https://github.com/user-attachments/assets/d6d56fdd-ce3e-43b9-996f-805cfd5a2c25" />
+> Unfortunately, I do not have access to a Windows Server VM that is a DC, so this command cannot be successfully run. On a DC, it would load an arbitrary DLL that would be run when the DNS service is started.
+
+**Why this command evades detection:**
+This command allows for execution of a malicious DLL file, executed by the DNS service, which is a trusted service that will likely not be detected as malicious.
+
+**MITRE ATT&CK:** T1574.001 (Hijack Execution Flow: DLL)
