@@ -234,3 +234,44 @@ netsh add helper C:\windows\system32\file.dll
 This command allows for execution of a malicious DLL file, executed by the DNS service, which is a trusted service that will likely not be detected as malicious.
 
 **MITRE ATT&CK:** T1574.001 (Hijack Execution Flow: DLL)
+
+***
+
+**Command:**
+
+start-process -FilePath "C:\temp\missing.exe" -windowstyle hidden
+
+**Screenshot:**  
+<img width="684" height="34" alt="image" src="https://github.com/user-attachments/assets/437bd123-a23c-4fd1-85a1-204b0dd44525" />
+
+**Why this command evades detection:**
+This PowerShell command starts an arbitrary process with the window hidden, meaning it won't show up on the screen. This will prevent it from being visually detected as it is run. 
+
+**MITRE ATT&CK:** T1564 (Hide Artifacts)
+
+## Questions to Answer  
+1. **Which LOLBin can download files without triggering typical firewall alerts?**
+certutil.exe can download files with the -urlcache switch.
+2. **How can regsvr32.exe execute code without writing files to disk?**
+It can execute code by loading scriptlets directly into memory, from a URL leading to them.
+3. **Why is msbuild.exe dangerous in environments with .NET installed?**
+Because it can allow for fileless code execution, as it can process malicious XML files and compile and execute the code directly in memory.
+
+## Task 4: LOLBin Detection and Threat Report
+
+<img width="675" height="396" alt="image" src="https://github.com/user-attachments/assets/98196dae-2dde-4a94-9bcb-4ed6ddda51c6" />
+certutil alert
+
+<img width="679" height="419" alt="image" src="https://github.com/user-attachments/assets/71e781e1-3589-4af7-bbdc-ebebb889ee30" />
+net user alert
+
+<img width="691" height="445" alt="image" src="https://github.com/user-attachments/assets/9eb3b01d-cc8a-4c26-bb90-031b82d7bb83" />
+netstat alert
+
+<img width="677" height="411" alt="image" src="https://github.com/user-attachments/assets/da381432-2361-44f5-8350-6cdaefcb803b" />
+wmic process call create alert
+
+<img width="685" height="404" alt="image" src="https://github.com/user-attachments/assets/64f1907b-eb94-4a87-adf5-ab542a5b652f" />
+vssadmin alert
+
+## [[Threat Report]]
