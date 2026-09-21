@@ -59,3 +59,7 @@ Compression with Compress-Archive
 <img width="554" height="209" alt="image" src="https://github.com/user-attachments/assets/fa95fbd5-ca5f-469f-ae12-3a3b603109e0" />
 
 Compression with makecab
+
+***
+
+[Output files for each enumeration command](https://github.com/Lillian-Griffiths/SEC-335/tree/main/enumeration_output)
