@@ -83,3 +83,6 @@ Files exfiltrated via Meterpreter download
 <img width="603" height="282" alt="image" src="https://github.com/user-attachments/assets/ec360936-fa41-4bc2-9963-b3c0d4fed6d9" />
 
 Files displayed via ls -la on Kali VM
+
+
+#[Depackaging and Verification Video](https://drive.google.com/file/d/1FCIQybGBPOoxXTdi0WYYp57sGY5KUClj/view?usp=sharing)
