@@ -65,3 +65,18 @@ Compression with makecab
 [.bat enumeration file](https://github.com/Lillian-Griffiths/SEC-335/blob/main/enum.bat)
 
 [Output files for each enumeration command](https://github.com/Lillian-Griffiths/SEC-335/tree/main/enumeration_output)
+
+
+## Exploitation via C2 Channel
+
+<img width="670" height="232" alt="image" src="https://github.com/user-attachments/assets/e7e281de-6b22-4787-b444-40195dc22cc9" />
+
+Meterpreter session established
+
+<img width="663" height="113" alt="image" src="https://github.com/user-attachments/assets/2e8d1d80-bbb7-48ff-8909-690ae5ddd986" />
+<img width="662" height="106" alt="image" src="https://github.com/user-attachments/assets/be203636-6965-41ad-947a-497bfe4ffaee" />
+<img width="658" height="109" alt="image" src="https://github.com/user-attachments/assets/d0864b63-e7f2-498a-93c0-26d876d897bf" />
+<img width="662" height="110" alt="image" src="https://github.com/user-attachments/assets/654be722-6f79-456c-b799-d93086544931" />
+
+Files exfiltrated via Meterpreter download
+
