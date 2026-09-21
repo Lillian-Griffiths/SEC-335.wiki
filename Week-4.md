@@ -62,4 +62,6 @@ Compression with makecab
 
 ***
 
+[.bat enumeration file](https://github.com/Lillian-Griffiths/SEC-335/blob/main/enum.bat)
+
 [Output files for each enumeration command](https://github.com/Lillian-Griffiths/SEC-335/tree/main/enumeration_output)
