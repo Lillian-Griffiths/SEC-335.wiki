@@ -42,3 +42,20 @@ driverquery /v /fo table
 **Why an attacker would want this information:**
 This command list all installed drivers on the system. An attacker could look for vulnerable third-party drivers that might have exploitable vulnerabilities.
 
+## Compression
+
+<img width="606" height="295" alt="image" src="https://github.com/user-attachments/assets/a50c74f7-749d-44eb-953e-b242aa7a7e2e" />
+
+Compression with 7-Zip
+
+<img width="594" height="359" alt="image" src="https://github.com/user-attachments/assets/858fe529-11c6-45cc-90ed-4326fbd5d4c2" />
+
+Compression with tar
+
+<img width="535" height="36" alt="image" src="https://github.com/user-attachments/assets/ccd39047-ecd4-482d-851c-b655a49f1cc3" />
+
+Compression with Compress-Archive
+
+<img width="554" height="209" alt="image" src="https://github.com/user-attachments/assets/fa95fbd5-ca5f-469f-ae12-3a3b603109e0" />
+
+Compression with makecab
