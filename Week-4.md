@@ -84,5 +84,18 @@ Files exfiltrated via Meterpreter download
 
 Files displayed via ls -la on Kali VM
 
+## Task 3: Archive Decompression and Verification
 
-# [Depackaging and Verification Video](https://drive.google.com/file/d/1FCIQybGBPOoxXTdi0WYYp57sGY5KUClj/view?usp=sharing)
+
+## [Depackaging and Verification Video](https://drive.google.com/file/d/1FCIQybGBPOoxXTdi0WYYp57sGY5KUClj/view?usp=sharing)
+
+## Questions to answer:
+**1. Which archive format produced the smallest file?**  
+7-Zip produced the smallest file, by about 5 KiB.  
+
+**2. Which compression tool was the easiest to use?**  
+7-Zip was also the easiest to use, at least for me. I might be biased, however, as I've nearly exclusively used 7-Zip for most of my life.
+
+## Task 4: Non-standard Protocol Exfiltration
+
+## [Non-standard Exfiltration Video](https://drive.google.com/file/d/1El9nT7B8plrP0Rlf-xjSpgbMv1jl949D/view?usp=sharing)
