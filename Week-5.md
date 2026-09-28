@@ -44,3 +44,109 @@ It could be tampered with to include a backdoor, and it is unverifiable if there
 ## Task 3: Credential Based Lateral Movement with PSExec
 
 ## [Task 3 Video](https://drive.google.com/file/d/10gbOrTKuE6ZOu6h9d-EDWCpuTOV40zv1/view?usp=sharing)
+
+## Enumeration Commands Used:  
+
+**Command:**
+`ps`
+
+**What the command reveals to an attacker:**
+ps shows the list of all processes running on the system, along with their PIDs and UIDs. This allows them to map the processes on the system, as well as view potential processes that could be migrated to for privilege escalation purposes.
+
+**MITRE ATT&CK ID:** T1057
+
+***
+
+**Command:**
+`ipconfig`
+
+**What the command reveals to an attacker:**
+ipconfig shows the IP and MAC addresses of all interfaces on the system, which can tell the attacker about the machine and network segment that it is on.
+
+**MITRE ATT&CK ID:** T1016
+
+***
+
+**Command:**
+`sysinfo`
+
+**What the command reveals to an attacker:**
+sysinfo provides information about the system such as OS, architecture, and number of logged on users. Attackers can use this to profile the system, allowing them to tailor their techniques to the exact environment.
+
+**MITRE ATT&CK ID:** T1082
+
+***
+
+**Command:**
+`netstat -an`
+
+**What the command reveals to an attacker:**
+netstat shows all active network connections and listening ports, which an attacker can use to find vulnerable services with open ports, or other systems or databases that could be laterally moved to.
+
+**MITRE ATT&CK ID:** T1049
+
+***
+
+**Command:**
+`route`
+
+**What the command reveals to an attacker:**
+route shows athe IPv4 routing table of the system, which an attacker could use to understand the network layout or use the information for pivoting to internal subnets from the compromised system.
+
+**MITRE ATT&CK ID:** T1018
+
+***
+
+**Command:**
+`arp`
+
+**What the command reveals to an attacker:**
+arp shows the ARP cache of the system, which can help an attacker map the network, and uncover potential targets without sending any network traffic.
+
+**MITRE ATT&CK ID:** T1018
+
+***
+
+**Command:**
+`ls`
+
+**What the command reveals to an attacker:**
+ls displays the contents of the current directory on the compromised system, which can help an attacker find files or directories of interest that could be good exfiltration targets.
+
+**MITRE ATT&CK ID:** T1083
+
+***
+
+**Command:**
+`show_mount`
+
+**What the command reveals to an attacker:**
+show_mount list all mounted or mapped drives on the system, which could be useful for determining where sensitive information might be stored, or for finding mapped network drives.
+
+**MITRE ATT&CK ID:** T1082
+
+***
+
+
+## Questions to Answer:  
+1. **Why would you use reverse_https instead of reverse_tcp?**  
+
+Because HTTPS traffic blends in with legitimate web traffic, while raw TCP will often be flagged.
+
+2. **Why is using a non-default port important for operational security?**  
+
+Because ports commonly used for cyber attacks like 4444 are often immediately flagged or blocked.
+
+3. **Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?**  
+
+netstat -an shows all active connections to other systems, which would be a great avenue for lateral movement.
+
+4. **How does the getuid output confirm the stolen credential attack was successful?**  
+
+It shows that the logged in user is the user whose credentials were stolen.
+
+
+## Task 4: RDP as Initial Access
+
+## [RDP Access Video](https://drive.google.com/file/d/1-OymwPNL83u6yj6H8r5ygQd9bYCPoAGL/view?usp=sharing)
+
