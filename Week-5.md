@@ -150,3 +150,25 @@ It shows that the logged in user is the user whose credentials were stolen.
 
 ## [RDP Access Video](https://drive.google.com/file/d/1-OymwPNL83u6yj6H8r5ygQd9bYCPoAGL/view?usp=sharing)
 
+RDP is used for initial access and lateral movement commonly, as it allows attackers to use stolen credentials for easy remote access. It also allows attackers to brute force username/passwords, as it isn't limited to a certain number of attempts by default.
+
+**MITRE ATT&CK ID:** T1021.001
+
+**Questions to Answer:**  
+
+**How does an RDP session differ from a Meterpreter session in terms of attacker capabilities?**  
+
+RDP gives the attacker a full GUI, rather than simply a command line. This allows them to navigate the system as if they were physically operating it, which can be helpful.
+
+**Why is RDP a preferred method for attackers who want to interact with a graphical environment? **  
+
+As stated above, RDP allows the attacker to use a GUI, rather than a command line, such as with Meterpreter or ssh.
+
+**What network monitoring indicators would suggest unauthorized RDP access?**  
+
+Connections on port 3389, especially when traffic is higher than normal, since that could indicate a brute force attack. A large amount of failed login attempts can also indicate this. Unknown or foreign IPs are also signs that it might be an unauthorized RDP connection.
+
+**How can organizations restrict RDP access to reduce the attack surface?**  
+
+They could configure RDP so port 3389 is not reachable from the internet, as well as implementing a VPN solution that must be used to connect to RDP. RDP login attempts should also be limited, so as to prevent brute force attacks.
+
