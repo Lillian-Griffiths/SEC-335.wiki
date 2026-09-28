@@ -41,4 +41,6 @@ The best case scenario for large scale distribution would be to compromise the s
 It could be tampered with to include a backdoor, and it is unverifiable if there is no signature or file hash with which to verify that it is a legitimate file.
 
 
+## Task 3: Credential Based Lateral Movement with PSExec
 
+[Task 3 Video](https://drive.google.com/file/d/10gbOrTKuE6ZOu6h9d-EDWCpuTOV40zv1/view?usp=sharing)
