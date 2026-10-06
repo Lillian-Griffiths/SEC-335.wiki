@@ -129,8 +129,6 @@ Once on the C2 server, the hashes can be dumped with `impacket-secretsdump -sam 
 ### Phase 5: Log Analysis
 **Sysmon Event ID 1 Findings:**
 
-**NOTE: Copy and paste your Sysmon logs into Claude and have it format it like the table below.**
-
 | Timestamp | Process | Parent | Command Line |
 | :--- | :--- | :--- | :--- |
 | 04:24:28 | `userinit.exe` | `winlogon.exe` | `C:\Windows\system32\userinit.exe` |
