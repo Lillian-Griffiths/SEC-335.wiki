@@ -88,8 +88,8 @@ $ cat temp/arp.txt
 <img width="569" height="644" alt="image" src="https://github.com/user-attachments/assets/b4a136c5-dd31-4da8-a3ee-404ac09d5318" />
 
 ### Phase 4: Privilege Escalation
-**Vulnerability:** PowerUp vulnerability scanner was used to locate a number of vulnerabilities, including a service with a writable path.
-**Root Cause:** The service allows standard users to write the directory is stored in, allowing the legitimate binary to be replaced with a malicious one.
+**Vulnerability:** PowerUp vulnerability scanner was used to locate a number of vulnerabilities, including a service with a writable path.  
+**Root Cause:** The service allows standard users to write the directory is stored in, allowing the legitimate binary to be replaced with a malicious one.  
 **Exploit Mechanism:** Using the windows/local/service_permissions module in Metasploit, the binary was replaced with a RAT, which was run as SYSTEM when the service started.  
 <img width="622" height="182" alt="image" src="https://github.com/user-attachments/assets/d08814c7-03c3-4cd6-acda-27c1713694d2" />
 s
