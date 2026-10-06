@@ -1,9 +1,9 @@
 # Penetration Test Report: Acme Corp Internal Network
 
-**Date:** October 05, 2026
-**Tester:** Lillian Griffiths
-**Target Host:** DESKTOP-64LA (Windows 10 Pro)
-**Objective:** Validate internal lateral movement and privilege escalation controls.
+**Date:** October 05, 2026  
+**Tester:** Lillian Griffiths  
+**Target Host:** DESKTOP-64LA (Windows 10 Pro)  
+**Objective:** Validate internal lateral movement and privilege escalation controls.  
 
 ## 1. Executive Summary
 
@@ -47,7 +47,7 @@ Initial access to the system was established via an RDP connection, from which t
 | hashdump | `hashdump` | Failed (requires SYSTEM) |
 | enumdesktops | `enumdesktops` | Identified interactive and non-interactive desktops accessible to current user |
 | ps| `ps` | Lists all running processes. Some such as lsass.exe is running as SYSTEM, which presents a good target to migrate to later. |
-| PowerUp | `powershell_execute "Invoke-AllChecks" | Identified a number of vulnerabilities, including a weak service that can be overwritten by a default user. |  
+| PowerUp | `powershell_execute "Invoke-AllChecks"` | Identified a number of vulnerabilities, including a weak service that can be overwritten by a default user. |  
 <img width="449" height="147" alt="image" src="https://github.com/user-attachments/assets/344a9424-be15-4d7a-b5c0-cf6eda1f4b5d" />  
 <img width="282" height="235" alt="image" src="https://github.com/user-attachments/assets/f650dd6d-aa29-4e6b-a514-87783bbce335" />  
 <img width="467" height="50" alt="image" src="https://github.com/user-attachments/assets/dc58454a-d4f6-460a-9ab9-3cf1e2f1596d" />  
