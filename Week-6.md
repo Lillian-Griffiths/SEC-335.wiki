@@ -46,6 +46,7 @@ Initial access to the system was established via an RDP connection, from which t
 | hashdump | `hashdump` | Failed (requires SYSTEM) |
 | enumdesktops | `enumdesktops` | Identified interactive and non-interactive desktops accessible to current user |
 | ps| `ps` | Lists all running processes. Some such as lsass.exe is running as SYSTEM, which presents a good target to migrate to later. |
+| PowerUp | `powershell_execute "Invoke-AllChecks" | Identified a number of vulnerabilities, including a weak service that can be overwritten by a default user. |
 
 
 
