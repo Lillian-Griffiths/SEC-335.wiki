@@ -48,12 +48,14 @@ Initial access to the system was established via an RDP connection, from which t
 | enumdesktops | `enumdesktops` | Identified interactive and non-interactive desktops accessible to current user |
 | ps| `ps` | Lists all running processes. Some such as lsass.exe is running as SYSTEM, which presents a good target to migrate to later. |
 | PowerUp | `powershell_execute "Invoke-AllChecks"` | Identified a number of vulnerabilities, including a weak service that can be overwritten by a default user. |  
-<img width="449" height="147" alt="image" src="https://github.com/user-attachments/assets/344a9424-be15-4d7a-b5c0-cf6eda1f4b5d" />  
-<img width="282" height="235" alt="image" src="https://github.com/user-attachments/assets/f650dd6d-aa29-4e6b-a514-87783bbce335" />  
-<img width="467" height="50" alt="image" src="https://github.com/user-attachments/assets/dc58454a-d4f6-460a-9ab9-3cf1e2f1596d" />  
+<img width="449" height="147" alt="image" src="https://github.com/user-attachments/assets/344a9424-be15-4d7a-b5c0-cf6eda1f4b5d" />
+<img width="282" height="235" alt="image" src="https://github.com/user-attachments/assets/f650dd6d-aa29-4e6b-a514-87783bbce335" />
+<img width="467" height="50" alt="image" src="https://github.com/user-attachments/assets/dc58454a-d4f6-460a-9ab9-3cf1e2f1596d" />
 <img width="549" height="193" alt="image" src="https://github.com/user-attachments/assets/da2fb30e-9eb4-47fe-99ae-2ba82660c2ae" />  
-<img width="621" height="212" alt="image" src="https://github.com/user-attachments/assets/797c434c-3a2d-40a5-a7e2-5187ddac9f20" />  
+<img width="621" height="212" alt="image" src="https://github.com/user-attachments/assets/797c434c-3a2d-40a5-a7e2-5187ddac9f20" />
 
+
+***
 
 
 **Custom Script:**
