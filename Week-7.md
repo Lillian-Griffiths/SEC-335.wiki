@@ -13,6 +13,6 @@ LinPEAS-ng is a utility for automating the process of discovering privilege esca
 | :--- | :--- | :--- |
 | `sudo -l` | <img width="452" height="151" alt="image" src="https://github.com/user-attachments/assets/c4d3e241-7541-4127-b9af-9935baf1882c" /> | Vector 2, sudo NOPASSWD wildcard |
 | `find / -perm -4000 -type f 2>/dev/null` | <img width="512" height="466" alt="image" src="https://github.com/user-attachments/assets/7c532808-bf53-4290-87a5-6c5fad3d4892" /> | Vector 7, SUID binary |
-| hashdump | `hashdump` | Failed (requires SYSTEM) |
-| enumdesktops | `enumdesktops` | Identified interactive and non-interactive desktops accessible to current user |
+| `ls -la /etc/cron.d/ /etc/crontab` | <img width="591" height="327" alt="image" src="https://github.com/user-attachments/assets/141dc321-099f-4bfe-a47d-44dfba581b4f" /> | Vectors 1, 3, and 4, scheduled tasks that run as root |
+| `grep -R "" /etc/cron.d/ 2>/dev/null` | <img width="945" height="278" alt="image" src="https://github.com/user-attachments/assets/dc79abe4-01fe-4458-b0bc-b72379428d1a" /> | Identifies scripts that are run by root. |
 | ps| `ps` | Lists all running processes. Some such as lsass.exe is running as SYSTEM, which presents a good target to migrate to later. |
