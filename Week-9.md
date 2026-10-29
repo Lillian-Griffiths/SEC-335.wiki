@@ -286,4 +286,186 @@ This command reveals the local kernel build version. As above, this can be cross
 
 **MITRE ATT&CK ID:** T1082
 
+***
+
+**Command:**
+`mount`  
+
+<img width="724" height="180" alt="image" src="https://github.com/user-attachments/assets/06e37c84-da02-45bd-b741-8659d6fce5ce" />
+
+**What the command reveals to an attacker:**  
+This command reveals all mounted drives and shares on the system. This can help enumerate any unknown network shares that might be of interest to an attacker.
+
+**MITRE ATT&CK ID:** T1083
+
+***
+
+**Command:**
+`find / -name 'id_*' 2>/dev/null`  
+
+<img width="603" height="148" alt="image" src="https://github.com/user-attachments/assets/a18a97bf-dd3a-4423-b051-91e4b97d0152" />
+
+**What the command reveals to an attacker:**  
+This command searches for any files starting with id_. Private keys for things such as ssh are often named id_rsa or something similar, so this can help uncover these keys to obtain access to other systems.
+
+**MITRE ATT&CK ID:** T1552.004
+
+***
+
+**Command:**
+`ls -l /etc/shadow`  
+
+<img width="454" height="37" alt="image" src="https://github.com/user-attachments/assets/e765dc49-a834-484a-b05f-a497b985d95e" />
+
+**What the command reveals to an attacker:**  
+This command reveals the permissions for the /etc/shadow file, which holds all password hashes for the system. If the file is readable by the attacker, they could easily view the password hashes and steal them to crack offline.
+
+**MITRE ATT&CK ID:** T1003.008
+
+***
+
+**Command:**
+`cat /var/log/auth.log`  
+
+<img width="1177" height="168" alt="image" src="https://github.com/user-attachments/assets/8c6c23e5-f776-4000-8abe-1bc8ade6bb9b" />
+
+**What the command reveals to an attacker:**  
+This command reveals the authentication logs for the system. This can show the hacker what behavior of theirs is being recorded, and what they will have to clean up or delete from the logs. This can only be run as root.
+
+**MITRE ATT&CK ID:** T1654
+
+***
+
+**Command:**
+`docker ps`  
+
+<img width="299" height="24" alt="image" src="https://github.com/user-attachments/assets/69d80788-6b5b-4b7c-8bec-ee9b9559ec96" />
+
+**What the command reveals to an attacker:**  
+This command reveals all docker containers running on the system, as well as some information about them. The screenshot does not show output, as docker is not installed on this container, but in an environment with docker running, this would show the attacker all the containers.
+
+**MITRE ATT&CK ID:** T1613
+
+
+***
+
+**Command:**
+`sestatus`  
+
+<img width="461" height="48" alt="image" src="https://github.com/user-attachments/assets/1c4b42a2-a152-49ba-b04a-a0ac679cf8c6" />
+
+**What the command reveals to an attacker:**  
+This command shows the SELinux status, including how Mandatory Access Control is set. This can inform the attacker about what attacks may or may not work on the system. 
+
+**MITRE ATT&CK ID:** T1518.001
+
+***
+
+**Command:**
+`cat /etc/exports`  
+
+<img width="360" height="33" alt="image" src="https://github.com/user-attachments/assets/4f7bfd30-336b-43f2-8444-1cdba2b54311" />
+
+**What the command reveals to an attacker:**  
+This command reveals the directories shared over NFS. The screenshot shows no file, as there have been no exported NFS shares, but an attacker would want to look for shares with the no_root_squash setting, which allows root clients on remote machines root access to the NFS share.
+
+**MITRE ATT&CK ID:** T1135
+
+***
+
+**Command:**
+`hostname -f`  
+
+<img width="323" height="35" alt="image" src="https://github.com/user-attachments/assets/311654ee-e12d-4d1b-9c7b-fc672885b8ad" />
+
+**What the command reveals to an attacker:**  
+This command reveals the FQDN of the system. This is most useful for determining if the system is domain joined or not.
+
+**MITRE ATT&CK ID:** T1082
+
+
+***
+
+**Command:**
+`find / -xdev -type f -perm -0002 2>/dev/null`  
+
+<img width="577" height="64" alt="image" src="https://github.com/user-attachments/assets/86fe9a83-d7c9-442d-9791-ed010da0e4af" />
+
+**What the command reveals to an attacker:**  
+This command finds all world writable files and directories and lists them. This reveals vulnerable targets for modification or hijacking.
+
+**MITRE ATT&CK ID:** T1083
+
+***
+
+**Command:**
+`lsof +L1`  
+
+<img width="293" height="33" alt="image" src="https://github.com/user-attachments/assets/085ec3b8-3f9f-4cbc-be12-93ae96de8dbb" />
+
+**What the command reveals to an attacker:**  
+This command reveals all files opened by running processes. The +L1 settings includes files that have been deleted from the disk, but are still kept open by a process. This could often include confidential data that was deleted by an admin, but can still be recoverable by the attacker as long as a process is keeping it open.
+
+**MITRE ATT&CK ID:** T1083
+
+***
+
+**Command:**
+`getent passwd`  
+
+<img width="434" height="241" alt="image" src="https://github.com/user-attachments/assets/e1e39498-ed2d-45c5-9fda-8b36b46fd0a2" />
+
+**What the command reveals to an attacker:**  
+This command reveals all users, including domain users if the domain is joined. This can help an attacker find domain users that could be compromised, rather than just local ones.
+
+**MITRE ATT&CK ID:** T1087
+
+***
+
+**Command:**
+`dig any`  
+
+<img width="571" height="511" alt="image" src="https://github.com/user-attachments/assets/e2347fdf-727e-4da8-a308-9e2be96ac6e7" />
+
+**What the command reveals to an attacker:**  
+When executed with the domain name when the system is domain joined, it returns all DNS records, which can help map the network for the attacker.
+
+**MITRE ATT&CK ID:** T1018
+
+***
+
+**Command:**
+`getfacl -R /etc 2>/dev/null`  
+
+<img width="440" height="46" alt="image" src="https://github.com/user-attachments/assets/6bcc5791-3cf4-4276-98cd-feabb13fb923" />
+
+**What the command reveals to an attacker:**  
+This command reveals the ACLs for every file in /etc, which is where many config files are stored. This can help an attacker identify files that may be writable.
+
+**MITRE ATT&CK ID:** T1083
+
+***
+
+**Command:**
+`stat /etc/shadow`  
+
+<img width="592" height="145" alt="image" src="https://github.com/user-attachments/assets/7e68ce9c-0179-47ca-b75e-a461fbbf9f88" />
+
+**What the command reveals to an attacker:**  
+This command reveals the inode data for the shadowfile. This includes the permissions, but also the inode, which could be used to find possible links to the same inode.
+
+**MITRE ATT&CK ID:** T1083
+
+
+## Script:  
+
+<img width="611" height="644" alt="image" src="https://github.com/user-attachments/assets/9ba07929-db5a-418f-81f1-1fa5ca22b0ef" />
+<img width="1781" height="68" alt="image" src="https://github.com/user-attachments/assets/10c3975c-fee1-4c78-98c0-967182916ea0" />
+
+
+## Compression
+
+<img width="362" height="724" alt="image" src="https://github.com/user-attachments/assets/3c235759-cddb-4a3a-b692-6855cec0b828" />
+<img width="159" height="51" alt="image" src="https://github.com/user-attachments/assets/2e17cc21-bddb-489d-b351-9c0c96762bf5" />  
+Compression with tar
 
