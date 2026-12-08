@@ -67,3 +67,24 @@ DCSync traffic is hard for defenders to spot because it is functionally a totall
 
 ## Golden Ticket
 
+To get around the time match issues, I would generally use faketime, but it is not installed on my Kali machine and I do not have internet access to install it with. Therefore, I set the time manually to match the DC's time.  
+
+<img width="1304" height="431" alt="image" src="https://github.com/user-attachments/assets/5f64f3e2-62c4-4d01-9f37-d93ccf558749" />
+
+<img width="1171" height="422" alt="image" src="https://github.com/user-attachments/assets/825ee8ca-ee0e-4a30-9e0f-16a7437f3364" />
+
+
+Once again, the time is desynced from the DC. This is fixed by using net time set to set it via IP.   
+
+<img width="340" height="39" alt="image" src="https://github.com/user-attachments/assets/27ccea0b-a835-4030-8924-34cbca47953d" />
+
+
+<img width="920" height="427" alt="image" src="https://github.com/user-attachments/assets/8dbbca15-9b72-4d15-bb0b-18915a57ed8c" />
+
+## Silver Ticket
+
+<img width="1162" height="416" alt="image" src="https://github.com/user-attachments/assets/a029d46c-8d48-4181-aedd-c5bebd3a439c" />
+
+Silver ticket forged for cifs/ws08-dc.ws08.local. 
+
+The difference between golden and silver tickets is that a golden ticket is a TGT signed with the KRBTGT account's key, while a silver ticket is a service ticket signed with the service account's hash. The golden ticket allows access to any service in the domain, while a silver ticket allows access to one specific service. Silver tickets are presented straight to the service, so they don't generate any Kerberos logs, making them much stealthier than golden tickets.
