@@ -108,3 +108,75 @@ Once we have persistence, we can hunt for information worth stealing, including 
 <img width="549" height="234" alt="image" src="https://github.com/user-attachments/assets/e3b63c39-05f0-4cff-9868-9ad2e5828482" />
 
 <img width="1016" height="259" alt="image" src="https://github.com/user-attachments/assets/786568d7-57b4-4dfe-b7dc-0aca1088fbe5" />
+
+## Detection
+
+Detection 1: Kerberoasting
+
+Event ID: 4769 – Kerberos service ticket requested.
+
+Kerberoasting can be detected by monitoring unusual service ticket requests, particularly those using RC4 encryption (0x17). Multiple requests for different service accounts may indicate an attempt to obtain tickets for offline password cracking.
+
+Detection Query:
+
+```bash
+
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769} -MaxEvents 100 | Where-Object {$_.Message -match '0x17'} | Format-List TimeCreated,Id,Message
+
+```
+
+False Positive Reduction: Compare requests against normal account activity and investigate unexpected RC4 usage, especially involving privileged service accounts.
+
+Detection 2: Golden Ticket
+
+Event IDs: 4768, 4769, 4624, 4672.
+
+Golden Ticket attacks involve forging Kerberos authentication tickets using compromised krbtgt credentials. Unusual privileged logons, suspicious service ticket requests, and authentication activity that does not match normal patterns may indicate ticket forgery.
+
+Detection Query:
+
+```bash
+
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4768,4769,4624,4672} -MaxEvents 100 | Format-List TimeCreated,Id,Message
+
+```
+
+False Positive Reduction: Correlate authentication events across domain controllers, establish normal login patterns, and investigate unexpected privileged access rather than relying on individual events.
+
+Detection 3: Backdoor Account and Persistence
+
+Event IDs: 4720, 4728, 4732, 4698.
+
+Unauthorized account creation, privileged group membership changes, and scheduled task creation can indicate attempts to establish persistence within a domain.
+
+Detection Query:
+
+```bash
+
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4720,4728,4732,4698} -MaxEvents 100 | Format-List TimeCreated,Id,Message
+
+```
+False Positive Reduction: Monitor account creation and additions to privileged groups, maintain an inventory of authorized administrators, and investigate unfamiliar scheduled tasks.
+
+
+Actual Detection Hunt
+
+<img width="1469" height="302" alt="image" src="https://github.com/user-attachments/assets/85b480aa-feb3-43ea-9155-17d4855a27cb" />
+
+
+The following PowerShell command was used to search the Domain Controller's Security Event Log for account creation and privilege escalation:
+
+```bash
+
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4720,4728,4732,4698} -MaxEvents 100 | Format-List TimeCreated,Id,Message
+
+```
+
+The investigation identified Event ID 4720 at 11:38:30 PM on December 8, 2026, showing that the ws08backdoor account was created by Docker. Event ID 4728 occurred at 11:38:47 PM, showing that the same account was added to the Domain Admins group. The two events occurred only 17 seconds apart, indicating account creation followed by immediate privilege escalation. 
+
+<img width="1464" height="660" alt="image" src="https://github.com/user-attachments/assets/fbd0a765-da59-4f0f-94ac-800f9cd16720" />
+
+<img width="1108" height="965" alt="image" src="https://github.com/user-attachments/assets/6692b35d-8a45-46a7-8cfd-39f8acaf336b" />
+Detection and Prevention
+
+To reduce false positives, administrators should establish baselines for normal authentication activity, maintain inventories of authorized service accounts, and monitor privileged group membership changes. Unexpected account creation, unusual Kerberos encryption usage, and unfamiliar scheduled tasks should be investigated and correlated with other security events before being classified as malicious.
