@@ -88,3 +88,23 @@ Once again, the time is desynced from the DC. This is fixed by using net time se
 Silver ticket forged for cifs/ws08-dc.ws08.local. 
 
 The difference between golden and silver tickets is that a golden ticket is a TGT signed with the KRBTGT account's key, while a silver ticket is a service ticket signed with the service account's hash. The golden ticket allows access to any service in the domain, while a silver ticket allows access to one specific service. Silver tickets are presented straight to the service, so they don't generate any Kerberos logs, making them much stealthier than golden tickets.
+
+## Post Exploitation
+
+To ensure we have a persistent backdoor, we can add a new domain administrator.  
+
+<img width="678" height="269" alt="image" src="https://github.com/user-attachments/assets/610444a8-b02f-45cb-867e-98a4f30152e4" />
+
+We can also use a scheduled task to execute arbitrary code at every startup.  
+
+<img width="695" height="157" alt="image" src="https://github.com/user-attachments/assets/526b1fd1-da90-4526-b342-4a8996923c19" />
+
+Once we have persistence, we can hunt for information worth stealing, including shares, backups, and install files.
+
+<img width="425" height="311" alt="image" src="https://github.com/user-attachments/assets/96796f1f-ad7a-4e79-9a1d-ec4a1def3619" />
+
+<img width="479" height="375" alt="image" src="https://github.com/user-attachments/assets/43b510b3-be2b-417a-9974-c91feaf482ae" />
+
+<img width="549" height="234" alt="image" src="https://github.com/user-attachments/assets/e3b63c39-05f0-4cff-9868-9ad2e5828482" />
+
+<img width="1016" height="259" alt="image" src="https://github.com/user-attachments/assets/786568d7-57b4-4dfe-b7dc-0aca1088fbe5" />
